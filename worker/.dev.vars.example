@@ -1,0 +1,5 @@
+BACKEND_ORIGIN=https://your-pocketbase.example.com
+PB_IDENTITY=your_readonly_viewer_user
+PB_PASSWORD=change_me
+ANDROID_SHA256_CERT=
+ALLOW_ADMIN_PROXY=false

@@ -1,0 +1,19 @@
+name = "pinberry-gateway"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Workers AI binding (enables /api/autotag automatically)
+[ai]
+binding = "AI"
+
+# Set secrets via Wrangler CLI (never commit real values):
+#   npx wrangler secret put BACKEND_ORIGIN
+#   npx wrangler secret put PB_IDENTITY
+#   npx wrangler secret put PB_PASSWORD
+# Optional for verified Android App Links (/.well-known/assetlinks.json):
+#   npx wrangler secret put ANDROID_SHA256_CERT
+#
+# Optional non-secret vars:
+# [vars]
+# ANDROID_PACKAGE_NAME = "com.pinberry.pinberry"
+# ALLOW_ADMIN_PROXY = "false"

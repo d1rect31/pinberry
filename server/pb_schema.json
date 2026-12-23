@@ -1,0 +1,73 @@
+[
+  {
+    "name": "pins",
+    "type": "base",
+    "system": false,
+    "fields": [
+      { "name": "title", "type": "text", "required": true },
+      { "name": "description", "type": "text", "required": false },
+      { "name": "photo", "type": "file", "required": false, "maxSelect": 1, "maxSize": 22020096 },
+      { "name": "video", "type": "file", "required": false, "maxSelect": 1, "maxSize": 31457280 },
+      { "name": "mediaType", "type": "select", "required": false, "values": ["image", "video"], "maxSelect": 1 },
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "aspectRatio", "type": "number", "required": false },
+      { "name": "dominantColor", "type": "text", "required": false },
+      { "name": "tags", "type": "text", "required": false },
+      { "name": "hidden", "type": "bool", "required": false }
+    ],
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": "@request.auth.id = user"
+  },
+  {
+    "name": "albums",
+    "type": "base",
+    "system": false,
+    "fields": [
+      { "name": "title", "type": "text", "required": true },
+      { "name": "description", "type": "text", "required": false },
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "pins", "type": "relation", "required": false, "collectionName": "pins", "maxSelect": 50 },
+      { "name": "hidden", "type": "bool", "required": false }
+    ],
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": "@request.auth.id = user"
+  },
+  {
+    "name": "likes",
+    "type": "base",
+    "system": false,
+    "fields": [
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "pin", "type": "relation", "required": true, "collectionName": "pins", "maxSelect": 1, "cascadeDelete": true }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_likes_user_pin ON likes (user, pin)"
+    ],
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": "@request.auth.id = user"
+  },
+  {
+    "name": "comments",
+    "type": "base",
+    "system": false,
+    "fields": [
+      { "name": "pin", "type": "relation", "required": true, "collectionName": "pins", "maxSelect": 1, "cascadeDelete": true },
+      { "name": "user", "type": "relation", "required": true, "collectionId": "_pb_users_auth_", "maxSelect": 1 },
+      { "name": "text", "type": "text", "required": true }
+    ],
+    "listRule": "@request.auth.id != \"\"",
+    "viewRule": "@request.auth.id != \"\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id",
+    "updateRule": "@request.auth.id = user",
+    "deleteRule": "@request.auth.id = user || @request.auth.id = pin.user"
+  }
+]
