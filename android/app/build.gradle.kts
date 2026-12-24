@@ -47,3 +47,30 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+base {
+    archivesName.set("pinberry-${flutter.versionName}+${flutter.versionCode}")
+}
+
+tasks.configureEach {
+    if (name == "assembleRelease" || name == "assembleDebug" || name == "assembleProfile") {
+        val buildMode = name.removePrefix("assemble").lowercase()
+        val versionTag = "${flutter.versionName}+${flutter.versionCode}"
+        val flutterApkDir = layout.buildDirectory.dir("outputs/flutter-apk")
+        doLast {
+            val dir = flutterApkDir.get().asFile
+            if (!dir.exists()) return@doLast
+            dir.listFiles()
+                ?.filter { it.isFile && it.name.startsWith("app-") && it.name.endsWith("-$buildMode.apk") }
+                ?.forEach { src ->
+                    val suffix = src.name.removePrefix("app")
+                    val outName = if (buildMode == "release" && suffix == "-release.apk") {
+                        "pinberry-$versionTag.apk"
+                    } else {
+                        "pinberry-$versionTag$suffix"
+                    }
+                    src.copyTo(dir.resolve(outName), overwrite = true)
+                }
+        }
+    }
+}
