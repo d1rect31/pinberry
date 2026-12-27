@@ -310,8 +310,28 @@ abstract class AppStringsBase {
   String get copiedToClipboard;
   String get albumShareRequiresWorker;
   String get failedToShareFile;
+  String get addMedia;
+  String get openGallery;
+  String get camera;
+  String get video;
+  String get crop;
+  String get regenerateTags;
+  String get copyRecent;
+  String get photoFileTooLarge;
+  String get discardDraftTitle;
+  String get discardDraftMessage;
+  String get discard;
 
   // Dynamic Formatter Functions
+  String createPinsCount(int count);
+  String postCount(int count);
+  String uploadPinsCount(int count);
+  String uploadingProgress(int current, int total);
+  String pinsUploadedSuccess(int count);
+  String photoMissingTitle(int index);
+  String batchLimitReached(int max);
+  String partialUploadSummary(int uploaded, int total, int failedIndex);
+  String discardDraftCountTitle(int count);
   String pinsCount(int count);
   String addPinsCount(int count);
   String addCount(int count);

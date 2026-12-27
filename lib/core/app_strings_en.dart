@@ -537,8 +537,51 @@ class AppStringsEn implements AppStringsBase {
       'Album link sharing requires a Cloudflare Worker gateway';
   @override
   String get failedToShareFile => 'Could not prepare media file for sharing';
+  @override
+  String get addMedia => 'Add media';
+  @override
+  String get openGallery => 'Open gallery';
+  @override
+  String get camera => 'Camera';
+  @override
+  String get video => 'Video';
+  @override
+  String get crop => 'Crop';
+  @override
+  String get regenerateTags => 'Regenerate tags';
+  @override
+  String get copyRecent => 'Copy recent';
+  @override
+  String get photoFileTooLarge => 'Photo exceeds 21 MB limit';
+  @override
+  String get discardDraftTitle => 'Discard draft?';
+  @override
+  String get discardDraftMessage =>
+      'Your selected items and edits will be cleared.';
+  @override
+  String get discard => 'Discard';
 
   // Dynamic Formatter Functions
+  @override
+  String createPinsCount(int count) => 'Create $count pins';
+  @override
+  String postCount(int count) => 'Post ($count)';
+  @override
+  String uploadPinsCount(int count) => 'Upload $count pins';
+  @override
+  String uploadingProgress(int current, int total) =>
+      'Uploading $current of $total';
+  @override
+  String pinsUploadedSuccess(int count) => '$count pins uploaded';
+  @override
+  String photoMissingTitle(int index) => 'Photo #$index is missing a title';
+  @override
+  String batchLimitReached(int max) => 'Maximum $max items per batch';
+  @override
+  String partialUploadSummary(int uploaded, int total, int failedIndex) =>
+      'Uploaded $uploaded of $total. Item #$failedIndex failed — tap Post to retry.';
+  @override
+  String discardDraftCountTitle(int count) => 'Discard $count unsaved pins?';
   @override
   String pinsCount(int count) => '$count ${count == 1 ? 'pin' : 'pins'}';
   @override

@@ -554,8 +554,55 @@ class AppStringsRu implements AppStringsBase {
       'Ссылки на коллекции требуют Cloudflare Worker';
   @override
   String get failedToShareFile => 'Не удалось подготовить файл для отправки';
+  @override
+  String get addMedia => 'Добавить медиа';
+  @override
+  String get openGallery => 'Открыть галерею';
+  @override
+  String get camera => 'Камера';
+  @override
+  String get video => 'Видео';
+  @override
+  String get crop => 'Обрезать';
+  @override
+  String get regenerateTags => 'Обновить теги';
+  @override
+  String get copyRecent => 'Недавние';
+  @override
+  String get photoFileTooLarge => 'Фото превышает лимит 21 МБ';
+  @override
+  String get discardDraftTitle => 'Удалить черновик?';
+  @override
+  String get discardDraftMessage =>
+      'Выбранные файлы и изменения будут сброшены.';
+  @override
+  String get discard => 'Удалить';
 
   // Dynamic Formatter Functions
+  @override
+  String createPinsCount(int count) =>
+      'Создать ${_pluralRu(count, 'пин', 'пина', 'пинов')}';
+  @override
+  String postCount(int count) => 'Опубликовать ($count)';
+  @override
+  String uploadPinsCount(int count) =>
+      'Загрузить ${_pluralRu(count, 'пин', 'пина', 'пинов')}';
+  @override
+  String uploadingProgress(int current, int total) =>
+      'Загрузка $current из $total';
+  @override
+  String pinsUploadedSuccess(int count) =>
+      'Загружено ${_pluralRu(count, 'пин', 'пина', 'пинов')}';
+  @override
+  String photoMissingTitle(int index) => 'У фото #$index нет названия';
+  @override
+  String batchLimitReached(int max) => 'Максимум $max файлов за раз';
+  @override
+  String partialUploadSummary(int uploaded, int total, int failedIndex) =>
+      'Загружено $uploaded из $total. Файл #$failedIndex не загрузился — нажмите Опубликовать для повтора.';
+  @override
+  String discardDraftCountTitle(int count) =>
+      'Удалить $count несохранённых пинов?';
   @override
   String pinsCount(int count) => _pluralRu(count, 'пин', 'пина', 'пинов');
   @override

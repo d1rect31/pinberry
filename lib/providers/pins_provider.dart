@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart' as dio_pkg;
 import 'package:pocketbase/pocketbase.dart';
 import '../core/constants.dart';
 import '../core/pocketbase_client.dart';
@@ -854,61 +854,81 @@ class PinsNotifier extends StateNotifier<PinsState> {
     String? videoFilename,
     String tags = '',
     bool hidden = false,
+    void Function(double progress)? onProgress,
+    dio_pkg.CancelToken? cancelToken,
   }) async {
-    state = state.copyWith(isUploading: true, uploadProgress: 0.2, clearError: true);
+    state = state.copyWith(isUploading: true, uploadProgress: 0.0, clearError: true);
+    dio_pkg.Dio? dio;
     try {
       final currentUser = _ref.read(authProvider).user;
       final userId = currentUser?.id ?? _pb.authStore.record?.id ?? '';
 
-      final files = <http.MultipartFile>[
-        http.MultipartFile.fromBytes(
-          'photo',
-          imageBytes,
-          filename: filename,
-        ),
-      ];
-
-      if (videoBytes != null && videoBytes.isNotEmpty) {
-        files.add(
-          http.MultipartFile.fromBytes(
-            'video',
-            videoBytes,
-            filename: videoFilename ?? 'video.mp4',
-          ),
-        );
-      }
-
-      state = state.copyWith(uploadProgress: 0.6);
-
-      final body = <String, dynamic>{
+      final formMap = <String, dynamic>{
         'title': title.trim(),
         'description': description.trim(),
         'user': userId,
         'mediaType': mediaType,
-        'hidden': hidden,
+        'hidden': hidden.toString(),
+        'photo': dio_pkg.MultipartFile.fromBytes(
+          imageBytes,
+          filename: filename,
+        ),
       };
 
+      if (videoBytes != null && videoBytes.isNotEmpty) {
+        formMap['video'] = dio_pkg.MultipartFile.fromBytes(
+          videoBytes,
+          filename: videoFilename ?? 'video.mp4',
+        );
+      }
+
       if (tags.trim().isNotEmpty) {
-        body['tags'] = tags.trim();
+        formMap['tags'] = tags.trim();
       }
 
       if (aspectRatio != null && aspectRatio > 0) {
-        body['aspectRatio'] = double.parse(aspectRatio.toStringAsFixed(3));
+        formMap['aspectRatio'] =
+            double.parse(aspectRatio.toStringAsFixed(3)).toString();
       }
 
       if (dominantColor != null && dominantColor.trim().isNotEmpty) {
-        body['dominantColor'] = dominantColor.trim();
+        formMap['dominantColor'] = dominantColor.trim();
       }
 
-      final record = await PocketBaseService.instance.executeWithAutoFailover(
-        (pb) => pb.collection(AppConstants.pinsCollection).create(
-          body: body,
-          files: files,
-          expand: 'user',
+      final baseUrl = _pb.baseURL.replaceAll(RegExp(r'/+$'), '');
+      final url =
+          '$baseUrl/api/collections/${AppConstants.pinsCollection}/records?expand=user';
+      final headers = <String, dynamic>{};
+      if (_pb.authStore.token.isNotEmpty) {
+        headers['Authorization'] = 'Bearer ${_pb.authStore.token}';
+      }
+
+      dio = dio_pkg.Dio(
+        dio_pkg.BaseOptions(
+          connectTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 120),
+          receiveTimeout: const Duration(seconds: 90),
+          headers: headers,
         ),
-        timeout: const Duration(seconds: 90),
       );
 
+      final response = await dio.post<Map<String, dynamic>>(
+        url,
+        data: dio_pkg.FormData.fromMap(formMap),
+        cancelToken: cancelToken,
+        onSendProgress: (sent, total) {
+          if (total <= 0) return;
+          final fraction = (sent / total).clamp(0.0, 1.0);
+          state = state.copyWith(uploadProgress: fraction);
+          onProgress?.call(fraction);
+        },
+      );
+
+      final data = response.data;
+      if (data == null) {
+        throw Exception('Empty server response');
+      }
+      final record = RecordModel.fromJson(data);
       final newPin = PinModel.fromRecord(record);
 
       // Add newly created pin to top of list if visible or searching
@@ -921,8 +941,24 @@ class PinsNotifier extends StateNotifier<PinsState> {
         }
       }
 
+      onProgress?.call(1.0);
       state = state.copyWith(isUploading: false, uploadProgress: 1.0);
       return newPin;
+    } on dio_pkg.DioException catch (e) {
+      if (e.type == dio_pkg.DioExceptionType.cancel) {
+        state = state.copyWith(
+          isUploading: false,
+          uploadProgress: 0.0,
+          clearError: true,
+        );
+        return null;
+      }
+      state = state.copyWith(
+        isUploading: false,
+        uploadProgress: 0.0,
+        errorMessage: 'Upload failed: ${e.message ?? e.toString()}',
+      );
+      return null;
     } catch (e) {
       state = state.copyWith(
         isUploading: false,
@@ -930,6 +966,8 @@ class PinsNotifier extends StateNotifier<PinsState> {
         errorMessage: 'Upload failed: ${e.toString()}',
       );
       return null;
+    } finally {
+      dio?.close();
     }
   }
 

@@ -521,8 +521,49 @@ class AppStringsZh implements AppStringsBase {
   String get albumShareRequiresWorker => '分享合集链接需要 Cloudflare Worker 网关';
   @override
   String get failedToShareFile => '无法准备要分享的媒体文件';
+  @override
+  String get addMedia => '添加媒体';
+  @override
+  String get openGallery => '打开相册';
+  @override
+  String get camera => '相机';
+  @override
+  String get video => '视频';
+  @override
+  String get crop => '裁剪';
+  @override
+  String get regenerateTags => '重新生成标签';
+  @override
+  String get copyRecent => '复制最近';
+  @override
+  String get photoFileTooLarge => '图片超过 21 MB 限制';
+  @override
+  String get discardDraftTitle => '放弃草稿？';
+  @override
+  String get discardDraftMessage => '已选内容和编辑将被清空。';
+  @override
+  String get discard => '放弃';
 
   // Dynamic Formatter Functions
+  @override
+  String createPinsCount(int count) => '创建 $count 个 Pin';
+  @override
+  String postCount(int count) => '发布 ($count)';
+  @override
+  String uploadPinsCount(int count) => '上传 $count 个 Pin';
+  @override
+  String uploadingProgress(int current, int total) => '正在上传 $current / $total';
+  @override
+  String pinsUploadedSuccess(int count) => '已上传 $count 个 Pin';
+  @override
+  String photoMissingTitle(int index) => '第 $index 张图片缺少标题';
+  @override
+  String batchLimitReached(int max) => '单次最多上传 $max 项';
+  @override
+  String partialUploadSummary(int uploaded, int total, int failedIndex) =>
+      '已上传 $uploaded / $total。第 $failedIndex 项失败，点击发布可重试。';
+  @override
+  String discardDraftCountTitle(int count) => '放弃 $count 个未保存的 Pin？';
   @override
   String pinsCount(int count) => '$count 个 Pin';
   @override

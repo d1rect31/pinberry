@@ -112,8 +112,24 @@ class AppConstants {
   /// Maximum video upload size in bytes (30 MB PocketBase limit)
   static const int maxVideoFileSize = 31457280;
 
+  /// Videos at or below this size skip client-side transcoding completely
+  /// (prevents stalling on high-res AV1 / multi-track OBS recordings).
+  static const int videoSkipCompressMaxBytes = 15 * 1024 * 1024;
+
+  /// Cancel client-side video compression if progress stalls for this long
+  static const Duration videoCompressStallTimeout = Duration(seconds: 20);
+
+  /// Hard ceiling on a single client-side video compression attempt
+  static const Duration videoCompressMaxDuration = Duration(seconds: 45);
+
   /// Maximum photo upload size in bytes (21 MB PocketBase limit)
   static const int maxPhotoFileSize = 22020096;
+
+  /// Maximum items allowed in a single batch upload
+  static const int maxBatchUploadCount = 10;
+
+  /// Maximum parallel AI auto-tagging requests during batch selection
+  static const int maxConcurrentAutoTagRequests = 2;
 
   // =========================================================================
   // 4. Feed & Media Layout Parameters

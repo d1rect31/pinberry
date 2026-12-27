@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker_android/image_picker_android.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 import 'core/app_strings.dart';
 import 'core/pocketbase_client.dart';
 import 'providers/settings_provider.dart';
@@ -12,6 +14,13 @@ import 'services/pin_navigation_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Force native Android Photo Picker (visual gallery with multi-select)
+  // instead of legacy ACTION_GET_CONTENT file explorer.
+  final pickerImpl = ImagePickerPlatform.instance;
+  if (pickerImpl is ImagePickerAndroid) {
+    pickerImpl.useAndroidPhotoPicker = true;
+  }
 
   // Set system overlay style
   SystemChrome.setSystemUIOverlayStyle(

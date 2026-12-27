@@ -366,4 +366,31 @@ class AppStrings {
       _current.bufferingPercent(percent);
   static String loadingVideoSeconds(int seconds) =>
       _current.loadingVideoSeconds(seconds);
+
+  static String get addMedia => _current.addMedia;
+  static String get openGallery => _current.openGallery;
+  static String get camera => _current.camera;
+  static String get video => _current.video;
+  static String get crop => _current.crop;
+  static String get regenerateTags => _current.regenerateTags;
+  static String get copyRecent => _current.copyRecent;
+  static String get photoFileTooLarge => _current.photoFileTooLarge;
+  static String get discardDraftTitle => _current.discardDraftTitle;
+  static String get discardDraftMessage => _current.discardDraftMessage;
+  static String get discard => _current.discard;
+
+  static String createPinsCount(int count) => _current.createPinsCount(count);
+  static String postCount(int count) => _current.postCount(count);
+  static String uploadPinsCount(int count) => _current.uploadPinsCount(count);
+  static String uploadingProgress(int current, int total) =>
+      _current.uploadingProgress(current, total);
+  static String pinsUploadedSuccess(int count) =>
+      _current.pinsUploadedSuccess(count);
+  static String photoMissingTitle(int index) =>
+      _current.photoMissingTitle(index);
+  static String batchLimitReached(int max) => _current.batchLimitReached(max);
+  static String partialUploadSummary(int uploaded, int total, int failedIndex) =>
+      _current.partialUploadSummary(uploaded, total, failedIndex);
+  static String discardDraftCountTitle(int count) =>
+      _current.discardDraftCountTitle(count);
 }
